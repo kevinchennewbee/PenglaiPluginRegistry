@@ -466,7 +466,7 @@ function unzipSync(data, opts) {
 
 // src/index.js
 var name = "@penglai/office-reader";
-var version = "0.1.2";
+var version = "0.1.3";
 var inject = ["tools", "fs"];
 var MAX_ARCHIVE_BYTES = 32 * 1024 * 1024;
 var MAX_EXPANDED_BYTES = 64 * 1024 * 1024;

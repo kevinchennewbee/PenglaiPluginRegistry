@@ -1,27 +1,21 @@
 # Penglai Plugin Registry
 
-This is the signed public catalog used by [Penglai](https://github.com/kevinchennewbee/PenglaiAgent). It lets us publish a reviewed DSH plugin without asking every user to download a new desktop installer.
+This is the signed public catalog used by [Penglai](https://github.com/kevinchennewbee/PenglaiAgent). A reviewed DSH plugin can be published here without forcing people to reinstall the desktop app.
 
-The current catalog is [`plugin-catalog-v1.000005`](https://github.com/kevinchennewbee/PenglaiPluginRegistry/releases/tag/plugin-catalog-v1.000005). It contains one extension: `@penglai/office-reader` 0.1.3 for official DeepSeek Harness 0.1.1-rc.2.
+The active catalog is [`plugin-catalog-v1.000006`](https://github.com/kevinchennewbee/PenglaiPluginRegistry/releases/tag/plugin-catalog-v1.000006). It intentionally lists no downloadable plugins.
 
-Penglai does not trust this branch as a download channel. The desktop client reads immutable GitHub Releases, verifies the catalog signature, verifies the package signature and SHA-256, then installs the plugin disabled. The user still decides whether to enable it.
+The earlier `@penglai/office-reader` 0.1.3 was a small read-only extension used to prove the remote install path. Penglai 0.5.5 now ships the much more capable Penglai Office plugin in the app, so keeping a second office card would confuse people. Catalog 000006 retires the Reader and tells 0.5.5 clients to disable an installed copy. Its old package remains in the immutable 000005 Release for the historical record; retirement is not a claim that the package contained a security vulnerability.
 
-## Office Reader 0.1.3
-
-Office Reader extracts bounded text and cell values from DOCX, XLSX and PPTX through the official DSH filesystem service. It is read-only, does not run macros and does not use the network. The declared permission is `workspace.read`.
-
-This small extension is separate from the built-in Penglai Office plugin in desktop 0.5.5. Built-in Penglai Office can create and edit documents. Office Reader is a portable catalog example for people who only want safe extraction.
-
-The old `@penglai/plugin-pilot` package proved the release and rollback machinery in earlier catalog generations. It is no longer listed in the active catalog.
+Penglai does not trust this branch as a download channel. The client reads immutable GitHub Releases and verifies the catalog signature, sequence, expiry and signed last-good copy. A future plugin must also pass exact identity, package signature, SHA-256, permissions, DSH compatibility, target selection, install-disabled and rollback checks before it can appear here.
 
 ## Trust rules
 
-- Catalog tags use `plugin-catalog-v1.NNNNNN` with a monotonically increasing six-digit sequence.
-- A release contains `plugin-catalog-v1.json`, its detached signature, package archives, package signatures and `SHA256SUMS`.
-- Every package targets `darwin-arm64`, `darwin-x64`, `win32-x64` or the portable `any` target.
-- Clients choose their exact target first and `any` second. They never take the first array entry by accident.
-- Remote plugins start with `defaultEnabled: false` and `nativeCode: false`.
-- A bad signature, wrong SHA, mutable Release, wrong target or unsafe redirect stops the install.
+- Catalog tags use `plugin-catalog-v1.NNNNNN`; the six-digit sequence only moves forward.
+- Catalog 000006 contains `plugin-catalog-v1.json`, its detached Ed25519 signature and `SHA256SUMS`. A release needs package archives only when it actually lists plugins.
+- Remote plugins start disabled and cannot contain native code in the current protocol.
+- Clients choose their exact target first and portable `any` second. They never take the first array entry by accident.
+- A bad signature, stale sequence, expired catalog, wrong digest, mutable Release, unsafe redirect or permission mismatch stops the operation.
+- Revocations can retire a package already installed from an older signed catalog. The package is disabled locally; its historical Release is not rewritten.
 
 Signing keys live outside this repository. API keys, tokens, user data and private signing material do not belong here.
 
@@ -29,27 +23,21 @@ Signing keys live outside this repository. API keys, tokens, user data and priva
 
 # 蓬莱插件目录
 
-这是[蓬莱](https://github.com/kevinchennewbee/PenglaiAgent)使用的公开签名插件目录。经过审核的 DSH 插件可以在这里单独发布，用户不需要为了插件列表的变化重新下载桌面客户端。
+这是[蓬莱](https://github.com/kevinchennewbee/PenglaiAgent)使用的公开签名插件目录。经过审核的 DSH 插件可以在这里独立发布，不必让用户重新安装桌面客户端。
 
-当前目录是 [`plugin-catalog-v1.000005`](https://github.com/kevinchennewbee/PenglaiPluginRegistry/releases/tag/plugin-catalog-v1.000005)，里面只有一个扩展：适配官方 DeepSeek Harness 0.1.1-rc.2 的 `@penglai/office-reader` 0.1.3。
+当前目录是 [`plugin-catalog-v1.000006`](https://github.com/kevinchennewbee/PenglaiPluginRegistry/releases/tag/plugin-catalog-v1.000006)，目前没有可下载插件，这是有意为之。
 
-蓬莱不会把这个分支当成下载源。客户端只读取不可变的 GitHub Release，依次验证目录签名、插件签名和 SHA-256，然后以停用状态安装。要不要启用，仍由用户决定。
+此前的 `@penglai/office-reader` 0.1.3 是用来跑通远程安装链路的轻量只读扩展。蓬莱 0.5.5 已经在安装包里内置能力完整得多的“蓬莱办公”，继续显示第二张办公卡只会让用户困惑。因此 000006 将 Reader 退役，并要求 0.5.5 客户端停用已经安装的副本。旧包仍保留在不可变的 000005 Release 中作为历史记录；退役不代表它存在安全漏洞。
 
-## Office Reader 0.1.3
-
-Office Reader 通过官方 DSH 文件服务，从 DOCX、XLSX 和 PPTX 中提取有长度限制的文字与单元格内容。它只读，不执行宏，也不访问网络，声明的权限是 `workspace.read`。
-
-它和 0.5.5 客户端内置的“蓬莱办公”不是一回事。蓬莱办公可以创建和编辑文档；Office Reader 是一个便携、只读的目录扩展示例。
-
-旧的 `@penglai/plugin-pilot` 曾用于验证发布、安装、回滚和离线恢复。它仍留在历史 Release 中，但已经从当前插件中心下架。
+蓬莱不会把这个分支直接当作下载源。客户端只读取不可变的 GitHub Release，并验证目录签名、序号、有效期和本地签名 last-good。未来的新插件还必须通过身份、包签名、SHA-256、权限、DSH 兼容性、平台选择、默认停用安装和回滚检查，才会出现在这里。
 
 ## 信任规则
 
 - 目录标签使用 `plugin-catalog-v1.NNNNNN`，六位序号只能递增。
-- 每个 Release 都包含目录 JSON、分离签名、插件包、插件签名和 `SHA256SUMS`。
-- 插件必须声明 `darwin-arm64`、`darwin-x64`、`win32-x64` 或便携的 `any`。
-- 客户端先找当前平台的精确产物，再考虑 `any`，不会误拿数组第一项。
-- 远程插件必须以 `defaultEnabled: false`、`nativeCode: false` 发布。
-- 签名错误、SHA 不符、Release 可变、平台不匹配或重定向不安全，安装都会停止。
+- 000006 Release 只需要目录 JSON、Ed25519 分离签名和 `SHA256SUMS`；只有真正列出插件时才上传插件包。
+- 当前协议下，远程插件默认停用，也不能包含原生代码。
+- 客户端先选择当前平台的精确产物，再考虑便携的 `any`，不会误拿数组第一项。
+- 签名错误、序号回退、目录过期、摘要不符、Release 可变、重定向不安全或权限不匹配，操作都会停止。
+- 撤销项可以停用从旧签名目录安装的包，但不会改写它所属的历史 Release。
 
 签名私钥放在仓库之外。API Key、Token、用户数据和私钥都不能提交到这里。

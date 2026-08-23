@@ -1,7 +1,7 @@
 import { unzipSync } from "fflate";
 
 export const name = "@penglai/office-reader";
-export const version = "0.1.2";
+export const version = "0.1.3";
 export const inject = ["tools", "fs"];
 
 const MAX_ARCHIVE_BYTES = 32 * 1024 * 1024;

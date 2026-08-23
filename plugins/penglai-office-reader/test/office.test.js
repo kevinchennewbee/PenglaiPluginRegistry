@@ -66,10 +66,10 @@ test("tool reads through ctx.fs with a hard byte cap", async () => {
   assert.match(out.text, /Office ready/);
 });
 
-test("registers and executes through the exact DSH rc.1 ToolRuntime output contract", async () => {
+test("registers and executes through the exact DSH rc.2 ToolRuntime output contract", async () => {
   const bytes = officeZip({
     "[Content_Types].xml": "<Types/>",
-    "word/document.xml": "<w:document><w:p><w:t>DSH rc.1 ready</w:t></w:p></w:document>",
+    "word/document.xml": "<w:document><w:p><w:t>DSH rc.2 ready</w:t></w:p></w:document>",
   });
   class SystemPromptStub {
     tools() { return []; }
@@ -98,7 +98,7 @@ test("registers and executes through the exact DSH rc.1 ToolRuntime output contr
   });
   assert.equal(result.isError, false);
   assert.equal(result.value.format, "docx");
-  assert.match(result.value.text, /DSH rc\.1 ready/);
+  assert.match(result.value.text, /DSH rc\.2 ready/);
   assert.match(result.content[0].text, /^\[UNTRUSTED OFFICE FILE CONTENT\]/);
   assert.equal(result.meta.format, "docx");
 });

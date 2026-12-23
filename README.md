@@ -1,5 +1,10 @@
 # Penglai Plugin Registry
 
+> [!IMPORTANT]
+> **Retired on December 23, 2026.** [Penglai](https://github.com/kevinchennewbee/PenglaiAgent) is no longer maintained, and no further catalogs will be published. Catalog `000006` is the last one. It lists no downloadable plugins and its signature expires on August 23, 2027; it will not be renewed. The text below is kept as a record.
+>
+> **本目录已于 2026 年 12 月 23 日退役。** 蓬莱已停止维护，不会再发布新目录。`000006` 是最后一份，里面没有可下载插件，签名将于 2027 年 8 月 23 日到期，不再续签。以下内容仅作存档。
+
 This is the signed public catalog used by [Penglai](https://github.com/kevinchennewbee/PenglaiAgent). A reviewed DSH plugin can be published here without forcing people to reinstall the desktop app.
 
 The active catalog is [`plugin-catalog-v1.000006`](https://github.com/kevinchennewbee/PenglaiPluginRegistry/releases/tag/plugin-catalog-v1.000006). It intentionally lists no downloadable plugins.

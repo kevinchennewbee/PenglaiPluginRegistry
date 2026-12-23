@@ -1,5 +1,7 @@
 # Contributing
 
+> This registry was retired on December 23, 2026. No new plugins or catalogs are accepted.
+
 This repository publishes signed plugin catalogs. Penglai clients do not load plugins from git branches.
 
 ## Required for every catalog release
